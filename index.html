@@ -171,8 +171,19 @@
   }
   a.model-card:hover .model-emoji{transform:scale(1.08) rotate(-3deg)}
   .model-banner.is-image{height:auto; display:block; background:#0c1322}
+  .model-banner > a{display:block}
   .model-banner img{display:block; width:100%; height:auto; position:relative; z-index:1}
   .model-banner video{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; position:relative; z-index:1}
+  .model-sound{
+    position:absolute; right:12px; bottom:12px; z-index:2;
+    width:44px; height:44px; padding:0; border-radius:50%; cursor:pointer;
+    color:#fff; background:rgba(12,19,34,.75); border:1px solid rgba(255,255,255,.4);
+  }
+  .model-sound:hover{background:#0c1322}
+  .model-sound:focus-visible{outline:3px solid #fff; outline-offset:2px}
+  .model-sound svg{display:block; margin:auto}
+  .model-sound[aria-pressed="false"] .sound-on,
+  .model-sound[aria-pressed="true"] .sound-off{display:none}
   .model-card-body{padding:20px 22px 22px}
   .model-card h3{margin:0 0 3px; font-size:1.2rem; letter-spacing:-.01em}
   .model-tag{
@@ -362,10 +373,6 @@
       and my BS from the Turing Class in EECS @ Peking University, working with
       <a href="http://cfcs.pku.edu.cn/faculty/adjunct/wangyizhou/index.htm" target="_blank" rel="noopener">Yizhou Wang</a> (PKU)
       and <a href="https://cs.stanford.edu/~ermon/" target="_blank" rel="noopener">Stefano Ermon</a> (Stanford).
-      During my time at GDM I worked with
-      <a href="https://www.timothybrooks.com/about/" target="_blank" rel="noopener">Tim Brooks</a>; at NVIDIA I worked with
-      <a href="http://latentspace.cc" target="_blank" rel="noopener">Arash Vahdat</a> and
-      <a href="https://mingyuliu.net" target="_blank" rel="noopener">Ming-Yu Liu</a>.
     </p>
     <p class="muted" style="font-size:.95rem">Email: <a href="mailto:aaronyilun.xu@gmail.com">aaronyilun.xu@gmail.com</a></p>
   </section>
@@ -383,13 +390,41 @@
         </div>
       </div>
       <div class="model-card" style="--grad:linear-gradient(135deg,#0064e0 0%,#0082fb 50%,#00c6ff 100%); --glow:#0082fb">
+        <a class="model-card-link" href="https://research.meta.ai/blog/muse-video2-and-image2" target="_blank" rel="noopener" aria-label="Read the Muse Image / Video 2 announcement">Read the Muse Image / Video 2 announcement</a>
+        <div class="model-banner is-image">
+          <a href="assets/img/muse2-548p.mp4" target="_blank" rel="noopener" aria-label="Watch the full Muse Image / Video 2 demo">
+            <video id="muse2-video" src="assets/img/muse2-548p.mp4" autoplay loop muted playsinline preload="auto" aria-label="A plush character skydives over changing landscapes, lands in the grass, and waves."></video>
+          </a>
+          <button class="model-sound" type="button" aria-controls="muse2-video" aria-label="Muse Image / Video 2 sound" aria-pressed="false" hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 4 5 9H2v6h3l6 5Z"/>
+              <path class="sound-off" d="m16 9 6 6m0-6-6 6"/>
+              <path class="sound-on" d="M15 8a5.7 5.7 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+            </svg>
+          </button>
+        </div>
+        <div class="model-card-body">
+          <h3>Muse Image / Video 2</h3>
+          <span class="model-tag">Meta · Superintelligence Lab</span>
+          <p>State-of-the-art video model at launch. Highest-quality image model at equal cost.</p>
+          <p class="model-role">Build and lead the agentic post-training</p>
+          <span class="model-more">Read the announcement <span class="arrow">→</span></span>
+          <div class="model-tryit-row">
+            <a class="model-tryit" href="https://muse.ai/" target="_blank" rel="noopener">
+              <img src="assets/img/muse-logo.svg" alt="" width="17" height="17">
+              Try it on Muse
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="model-card" style="--grad:linear-gradient(135deg,#0064e0 0%,#0082fb 50%,#00c6ff 100%); --glow:#0082fb">
         <a class="model-card-link" href="https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/?utm_source=twitter&utm_medium=organic_social&utm_content=video&utm_campaign=museimage" target="_blank" rel="noopener" aria-label="Muse Image / Video announcement">Muse Image / Video announcement</a>
         <div class="model-banner is-image"><video src="assets/img/muse.mp4" autoplay loop muted playsinline preload="auto"></video></div>
         <div class="model-card-body">
           <h3>Muse Image / Video</h3>
           <span class="model-tag">Meta · Superintelligence Lab</span>
           <p>Foundational models for agentic image and video generation.</p>
-          <p class="model-role">Building the pre-training and post-training stack from scratch.</p>
+          <p class="model-role">Build the pre-training and post-training stack from scratch.</p>
           <span class="model-more">Read the announcement <span class="arrow">→</span></span>
           <div class="model-tryit-row">
             <a class="model-tryit" href="https://meta.ai/" target="_blank" rel="noopener">
@@ -870,6 +905,21 @@
       try { localStorage.setItem('theme', next); } catch(e){}
     });
   })();
+
+  document.querySelectorAll('.model-sound').forEach(function(button){
+    var video = document.getElementById(button.getAttribute('aria-controls'));
+    function syncSound(){
+      button.setAttribute('aria-pressed', String(!video.muted));
+      button.title = video.muted ? 'Turn sound on' : 'Turn sound off';
+    }
+    video.addEventListener('volumechange', syncSound);
+    button.addEventListener('click', function(){
+      video.muted = !video.muted;
+      if (!video.muted) video.play().catch(function(){ video.muted = true; });
+    });
+    syncSound();
+    button.hidden = false;
+  });
 
   // Pokémon shoulder crossfade
   (function(){
