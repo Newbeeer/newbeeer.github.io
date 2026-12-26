@@ -221,49 +221,74 @@
     text-transform:uppercase; margin-right:8px; font-style:normal;
   }
 
-  /* ---------- research ---------- */
-  .themes{display:flex; flex-direction:column; gap:11px}
-  .theme-row{display:flex; flex-wrap:wrap; align-items:center; gap:7px}
-  .theme-label{font-weight:700; color:var(--text); font-size:.92rem; margin-right:3px}
-  .theme-label::after{content:":"; color:var(--accent); margin-left:1px}
-  .chips{display:flex; flex-wrap:wrap; gap:7px}
-  .chip{
-    font-size:.74rem; font-weight:500; color:var(--text);
-    background:var(--bg-soft); border:1px solid var(--border);
-    padding:3px 8px; border-radius:7px;
+  /* ---------- research & publications ---------- */
+  #research{scroll-margin-top:0}
+  #research h2{font-size:clamp(2rem,11vw,3rem); line-height:1.12}
+  #research h2 > span{white-space:nowrap}
+  #research .lead{margin:-6px 0 20px; max-width:74ch; text-wrap:pretty}
+  .topic{
+    display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline;
+    border-top:1px solid var(--border); padding:10px 0;
   }
+  .topic h3{font-size:1rem; line-height:1.5; letter-spacing:-.01em; margin:0}
+  /* Clip the separator before the first link on each wrapped line. */
+  .topic p{
+    display:flex; flex-wrap:wrap; gap:0 18px; margin:-4px; padding:4px; overflow:hidden;
+    font-size:.94rem; line-height:1.8;
+  }
+  .topic a{position:relative; font-weight:500; color:color-mix(in srgb,var(--accent) 65%,var(--muted))}
+  .topic a::before{
+    content:""; position:absolute; left:-10px; top:.8em; width:3px; height:3px;
+    border-radius:50%; background:var(--faint);
+  }
+  .topic a:hover,.pub-meta a:hover{color:var(--accent); text-underline-offset:4px}
+  .topic sub{line-height:0}
 
-  /* ---------- publications ---------- */
-  .pub-note{color:var(--muted); font-size:.9rem; margin:-8px 0 20px}
-  .pub{
-    display:flex; gap:18px; padding:18px 0; border-top:1px solid var(--border);
+  .pub-note{display:flex; align-items:center; gap:16px; margin:26px 0 0; color:var(--muted); font-size:.86rem}
+  .pub-note::before{content:""; flex:1; height:1px; background:var(--border)}
+  .pub-group{
+    display:grid; grid-template-columns:88px minmax(0,1fr); align-items:start;
   }
-  .pub:first-of-type{border-top:none}
+  .pub-group + .pub-group{border-top:1px solid var(--border)}
   .pub-year{
-    flex:none; width:48px; font-variant-numeric:tabular-nums; font-weight:700;
-    color:var(--faint); font-size:.9rem; padding-top:2px;
+    position:sticky; top:98px; margin:18px 0 0; padding-bottom:24px; font-size:1.4rem; line-height:1.25;
+    font-variant-numeric:tabular-nums; letter-spacing:-.04em; color:var(--muted);
   }
-  .pub-body{flex:1; min-width:0}
-  .pub-title{font-size:1.02rem; font-weight:650; font-weight:600; margin:0 0 3px; letter-spacing:-.005em}
-  .pub-authors{font-size:.92rem; color:var(--muted); margin:0 0 3px}
+  .pub{padding:19px 0; position:relative}
+  .pub + .pub{border-top:1px solid var(--border)}
+  .pub:target::before{
+    content:""; position:absolute; inset:3px -14px; z-index:-1;
+    border-radius:9px; background:var(--accent-soft);
+  }
+  .pub-title{font-size:1.1rem; font-weight:700; margin:0; line-height:1.4; letter-spacing:-.014em; text-wrap:pretty}
+  .pub-title a{color:var(--text)}
+  .pub-title a:hover{color:var(--accent); text-decoration:none}
+  .pub-authors,.pub-desc{font-size:.94rem; color:var(--muted); line-height:1.58; margin:5px 0 6px; text-wrap:pretty}
   .pub-authors b{color:var(--text); font-weight:600}
-  .pub-venue{font-size:.9rem; color:var(--muted); font-style:italic; margin:0 0 9px}
-  .pub-venue b{color:var(--text); font-weight:700}
-  .award{
-    font-style:normal; font-weight:600; color:#d6402a; font-size:.82rem;
+  .pub-meta{display:flex; flex-wrap:wrap; align-items:baseline; gap:0 16px; font-size:.86rem; line-height:1.9}
+  .pub-venue{font-weight:600}
+  .pub-detail{font-weight:400; color:var(--muted)}
+  .pub-venue abbr{text-decoration:none}
+  .pub-venue::after{content:""; display:inline-block; height:.95em; border-right:1px solid var(--faint); opacity:.55; margin-left:16px; vertical-align:-.1em}
+  .award{font-weight:600; color:#b54714; margin-left:5px}
+  :root[data-theme="dark"] .award{color:#ffac86}
+  .pub-meta a{font-weight:500}
+  .pub-meta a.news{color:var(--muted)}
+  .gh-star{display:inline-flex; align-items:center; align-self:center; min-height:24px}
+  .gh-star img{height:20px; width:auto}
+
+  @media (max-width:760px){
+    .topic{display:block; padding:12px 0}
+    .topic h3{margin-bottom:3px}
+    .pub-group{display:block}
+    .pub-group + .pub-group{border:0}
+    .pub-year{position:static; display:flex; align-items:center; gap:14px; margin:14px 0 0; padding:0; font-size:1.25rem}
+    .pub-year::after{content:""; height:1px; background:var(--border); flex:1}
+    .pub-title{font-size:1.06rem}
+    .pub-meta{column-gap:14px; line-height:2.2}
+    .pub-venue::after{margin-left:14px}
   }
-  :root[data-theme="dark"] .award{color:#ff8a7a}
-  .pub-links{display:flex; flex-wrap:wrap; gap:7px}
-  .pub-links a{
-    font-size:.8rem; font-weight:600; letter-spacing:.01em;
-    color:var(--muted); background:var(--bg-soft); border:1px solid var(--border);
-    padding:3px 10px; border-radius:7px;
-  }
-  .pub-links a:hover{color:var(--accent); border-color:var(--accent); text-decoration:none}
-  .pub-links a.news{color:var(--faint)}
-  .pub-links a.gh-star{padding:0; border:0; background:none}
-  .pub-links a.gh-star:hover{border:0; background:none}
-  .pub-links a.gh-star img{height:20px; display:inline-block; vertical-align:middle}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
   /* ---------- education ---------- */
   .edu{display:flex; gap:18px; align-items:flex-start; padding:16px 0; border-top:1px solid var(--border)}
@@ -289,10 +314,7 @@
     .hero-grid{gap:22px}
     .hero h1{font-size:2rem}
     .avatar{width:108px; height:108px; border-radius:20px}
-    .models,.themes{grid-template-columns:1fr}
     .nav-links a{display:none}
-    .pub{gap:12px}
-    .pub-year{width:38px; font-size:.82rem}
   }
 </style>
 </head>
@@ -304,8 +326,7 @@
     <nav class="nav-links">
       <a href="#about">About</a>
       <a href="#models">Models</a>
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
+      <a href="#research">Research &amp; Publications</a>
       <a href="#education">Education</a>
       <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-label="Dark mode">◐</button>
     </nav>
@@ -385,7 +406,7 @@
         </div>
       </div>
       <div class="model-card" style="--grad:linear-gradient(135deg,#0064e0 0%,#0082fb 50%,#00c6ff 100%); --glow:#0082fb">
-        <a class="model-card-link" href="https://research.meta.ai/blog/muse-video2-and-image2" target="_blank" rel="noopener" aria-label="Read the Muse Image / Video 2 announcement">Read the Muse Image / Video 2 announcement</a>
+        <a class="model-card-link" href="https://research.meta.ai/blog/muse-video2-and-image2" target="_blank" rel="noopener" aria-label="Research blog for Muse Image / Video 2">Research blog for Muse Image / Video 2</a>
         <div class="model-banner is-image">
           <a href="assets/img/muse2-548p.mp4" target="_blank" rel="noopener" aria-label="Watch the full Muse Image / Video 2 demo">
             <video id="muse2-video" src="assets/img/muse2-548p.mp4" autoplay loop muted playsinline preload="auto" aria-label="A plush character skydives over changing landscapes, lands in the grass, and waves."></video>
@@ -403,7 +424,7 @@
           <span class="model-tag">Meta · Superintelligence Lab</span>
           <p>State-of-the-art video model at launch. Highest-quality image model at equal cost.</p>
           <p class="model-role">Build and lead the agentic post-training</p>
-          <span class="model-more">Read the announcement <span class="arrow">→</span></span>
+          <span class="model-more">Research blog <span class="arrow">→</span></span>
           <div class="model-tryit-row">
             <a class="model-tryit" href="https://muse.ai/" target="_blank" rel="noopener">
               <img src="assets/img/muse-logo.svg" alt="" width="17" height="17">
@@ -413,14 +434,14 @@
         </div>
       </div>
       <div class="model-card" style="--grad:linear-gradient(135deg,#0064e0 0%,#0082fb 50%,#00c6ff 100%); --glow:#0082fb">
-        <a class="model-card-link" href="https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/?utm_source=twitter&utm_medium=organic_social&utm_content=video&utm_campaign=museimage" target="_blank" rel="noopener" aria-label="Muse Image / Video announcement">Muse Image / Video announcement</a>
+        <a class="model-card-link" href="https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/?utm_source=twitter&utm_medium=organic_social&utm_content=video&utm_campaign=museimage" target="_blank" rel="noopener" aria-label="Research blog for Muse Image / Video">Research blog for Muse Image / Video</a>
         <div class="model-banner is-image"><video src="assets/img/muse.mp4" autoplay loop muted playsinline preload="auto"></video></div>
         <div class="model-card-body">
           <h3>Muse Image / Video</h3>
           <span class="model-tag">Meta · Superintelligence Lab</span>
           <p>Foundational models for agentic image and video generation.</p>
           <p class="model-role">Build the pre-training and post-training stack from scratch.</p>
-          <span class="model-more">Read the announcement <span class="arrow">→</span></span>
+          <span class="model-more">Research blog <span class="arrow">→</span></span>
           <div class="model-tryit-row">
             <a class="model-tryit" href="https://meta.ai/" target="_blank" rel="noopener">
               <img src="assets/img/Meta_AI_Logo_(2026).svg" alt="Meta AI" width="17" height="17">
@@ -456,382 +477,326 @@
     </div>
   </section>
 
-  <!-- RESEARCH -->
+  <!-- RESEARCH & PUBLICATIONS -->
   <section id="research">
     <div class="section-head">
-      <h2>Research <span class="h2-sub">(&le; PhD)</span></h2>
+      <h2>Research &amp; <span>Publications <span class="h2-sub">(&le; PhD)</span></span></h2>
     </div>
-    <p class="lead" style="margin-top:-6px; margin-bottom:20px">
-      My research centers on <b>deep generative modeling</b> — designing new model families, improving
-      training, accelerating sampling, and pushing discrete diffusion and distillation.
+    <p class="lead">
+      My PhD research focused on <b>deep generative modeling</b>, from designing new model families
+      to training them efficiently and generating samples in fewer steps.
+      I’ve also worked on discrete diffusion and model distillation.
     </p>
     <div class="themes">
-      <div class="theme-row">
-        <span class="theme-label">New models</span>
-        <span class="chip">PFGM</span><span class="chip">PFGM++</span><span class="chip">Hamiltonian Score Matching</span><span class="chip">t-EDM</span>
+      <div class="topic">
+        <h3>New models</h3>
+        <p><a href="#pfgm">PFGM</a> <a href="#pfgm-plus">PFGM++</a> <a href="#t-edm">t-EDM</a> <a href="#hamiltonian">Hamiltonian Score Matching</a></p>
       </div>
-      <div class="theme-row">
-        <span class="theme-label">Training</span>
-        <span class="chip">Stable Target Field</span><span class="chip">DisCo-Diff</span><span class="chip">Style Control</span>
+      <div class="topic">
+        <h3>Training</h3>
+        <p><a href="#stf">Stable Target Field</a> <a href="#disco-diff">DisCo-Diff</a> <a href="#style-control">Style Control</a></p>
       </div>
-      <div class="theme-row">
-        <span class="theme-label">Sampling</span>
-        <span class="chip">Restart Sampling</span><span class="chip">Particle Guidance</span><span class="chip">Anytime AR</span>
+      <div class="topic">
+        <h3>Sampling</h3>
+        <p><a href="#restart">Restart Sampling</a> <a href="#particle-guidance">Particle Guidance</a> <a href="#anytime-ar">Anytime AR</a></p>
       </div>
-      <div class="theme-row">
-        <span class="theme-label">Discrete diffusion</span>
-        <span class="chip">DDPD</span><span class="chip">EDLM</span>
+      <div class="topic">
+        <h3>Discrete diffusion</h3>
+        <p><a href="#ddpd">DDPD</a> <a href="#edlm">EDLM</a></p>
       </div>
-      <div class="theme-row">
-        <span class="theme-label">Distillation</span>
-        <span class="chip">Truncated Consistency Models</span><span class="chip">f-distill</span><span class="chip">COSMOS-Distilled</span><span class="chip">FastGen</span>
+      <div class="topic">
+        <h3>Distillation</h3>
+        <p><a href="#tcm">Truncated Consistency Models</a> <a href="#f-distill">f-distill</a> <a href="#cosmos-distilled">COSMOS-Distilled</a> <a href="#fastgen">FastGen</a></p>
       </div>
-      <div class="theme-row">
-        <span class="theme-label">ML &amp; information theory</span>
-        <span class="chip">V-information</span><span class="chip">Max-MIG</span><span class="chip">L_DMI</span>
+      <div class="topic">
+        <h3>ML &amp; information theory</h3>
+        <p><a href="#v-information">V-information</a> <a href="#max-mig">Max-MIG</a> <a href="#dmi">L<sub>DMI</sub></a></p>
       </div>
     </div>
-  </section>
 
-  <!-- PUBLICATIONS -->
-  <section id="publications">
-    <div class="section-head">
-      <h2>Publications <span class="h2-sub">(&le; PhD)</span></h2>
-    </div>
-    <p class="pub-note">(*) denotes equal contribution.</p>
+    <div id="publications">
+      <p class="pub-note">* Equal contribution</p>
 
-    <div class="pub">
-      <div class="pub-year">2025</div>
-      <div class="pub-body">
-        <p class="pub-title">FastGen</p>
-        <p class="pub-venue">An open, plug-and-play offering for accelerating diffusion models — NVIDIA.</p>
-        <div class="pub-links">
-          <a href="https://developer.nvidia.com/blog/accelerating-diffusion-models-with-an-open-plug-and-play-offering/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://github.com/NVlabs/FastGen" target="_blank" rel="noopener" class="gh-star" aria-label="NVlabs/FastGen stars on GitHub"><img src="https://img.shields.io/github/stars/NVlabs/FastGen?style=social" alt="NVlabs/FastGen GitHub stars"></a>
+      <div class="pub-group" id="year-2025">
+        <h3 class="pub-year">2025</h3>
+        <div>
+          <article class="pub" id="fastgen">
+            <h4 class="pub-title"><a href="https://developer.nvidia.com/blog/accelerating-diffusion-models-with-an-open-plug-and-play-offering/" target="_blank" rel="noopener">FastGen</a></h4>
+            <p class="pub-desc">An open, plug-and-play offering for accelerating diffusion models.</p>
+            <div class="pub-meta">
+              <span class="pub-venue">NVIDIA</span>
+              <a href="https://developer.nvidia.com/blog/accelerating-diffusion-models-with-an-open-plug-and-play-offering/" target="_blank" rel="noopener">Project page</a>
+              <a class="gh-star" href="https://github.com/NVlabs/FastGen" target="_blank" rel="noopener" aria-label="NVlabs/FastGen stars on GitHub"><img src="https://img.shields.io/github/stars/NVlabs/FastGen?style=social" alt="★ GitHub" loading="lazy"></a>
+            </div>
+          </article>
+          <article class="pub" id="cosmos-distilled">
+            <h4 class="pub-title"><a href="https://github.com/nvidia-cosmos/cosmos-predict2.5/tree/main" target="_blank" rel="noopener">COSMOS-Distilled</a></h4>
+            <p class="pub-desc">Distilled version of the COSMOS video foundation models. Featured in Jensen Huang's CES / GTC 2025 keynote.</p>
+            <div class="pub-meta">
+              <span class="pub-venue">NVIDIA</span>
+              <a class="gh-star" href="https://github.com/nvidia-cosmos/cosmos-predict2.5/tree/main" target="_blank" rel="noopener" aria-label="nvidia-cosmos/cosmos-predict2.5 stars on GitHub"><img src="https://img.shields.io/github/stars/nvidia-cosmos/cosmos-predict2.5?style=social" alt="★ GitHub" loading="lazy"></a>
+            </div>
+          </article>
+          <article class="pub" id="f-distill">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2502.15681" target="_blank" rel="noopener">One-step Diffusion Models with f-Divergence Distribution Matching</a></h4>
+            <p class="pub-authors"><b>Yilun Xu</b>, Weili Nie, Arash Vahdat</p>
+            <div class="pub-meta">
+              <span class="pub-venue">Preprint 2025 <span class="pub-detail">· Code released as part of FastGen</span></span>
+              <a href="https://arxiv.org/abs/2502.15681" target="_blank" rel="noopener">Paper</a>
+              <a href="https://research.nvidia.com/labs/genair/f-distill/" target="_blank" rel="noopener">Project page</a>
+              <a class="gh-star" href="https://github.com/NVlabs/FastGen" target="_blank" rel="noopener" aria-label="NVlabs/FastGen stars on GitHub"><img src="https://img.shields.io/github/stars/NVlabs/FastGen?style=social" alt="★ GitHub" loading="lazy"></a>
+            </div>
+          </article>
+          <article class="pub" id="tcm">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2410.14895" target="_blank" rel="noopener">Truncated Consistency Models</a></h4>
+            <p class="pub-authors">Sangyun Lee, <b>Yilun Xu</b>, Tomas Geffner, Giulia Fanti, Karsten Kreis, Arash Vahdat, Weili Nie</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="International Conference on Learning Representations">ICLR</abbr> 2025</span>
+              <a href="https://arxiv.org/abs/2410.14895" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/NVlabs/TCM" target="_blank" rel="noopener" aria-label="NVlabs/TCM stars on GitHub"><img src="https://img.shields.io/github/stars/NVlabs/TCM?style=social" alt="★ GitHub" loading="lazy"></a>
+              <a href="https://truncated-cm.github.io" target="_blank" rel="noopener">Project page</a>
+            </div>
+          </article>
+          <article class="pub" id="t-edm">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2410.14171" target="_blank" rel="noopener">Heavy-Tailed Diffusion Models</a></h4>
+            <p class="pub-authors">Kushagra Pandey, Jaideep Pathak, <b>Yilun Xu</b>, Stephan Mandt, Michael Pritchard, Arash Vahdat, Morteza Mardani</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="International Conference on Learning Representations">ICLR</abbr> 2025</span>
+              <a href="https://arxiv.org/abs/2410.14171" target="_blank" rel="noopener">Paper</a>
+            </div>
+          </article>
+          <article class="pub" id="edlm">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2410.21357" target="_blank" rel="noopener">Energy-Based Diffusion Language Models for Text Generation</a></h4>
+            <p class="pub-authors">Minkai Xu, Tomas Geffner, Karsten Kreis, Weili Nie, <b>Yilun Xu</b>, Jure Leskovec, Stefano Ermon, Arash Vahdat</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="International Conference on Learning Representations">ICLR</abbr> 2025</span>
+              <a href="https://arxiv.org/abs/2410.21357" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/MinkaiXu/Energy-Diffusion-LLM" target="_blank" rel="noopener" aria-label="MinkaiXu/Energy-Diffusion-LLM stars on GitHub"><img src="https://img.shields.io/github/stars/MinkaiXu/Energy-Diffusion-LLM?style=social" alt="★ GitHub" loading="lazy"></a>
+            </div>
+          </article>
+          <article class="pub" id="ddpd">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2410.06264" target="_blank" rel="noopener">Think While You Generate: Discrete Diffusion with Planned Denoising</a></h4>
+            <p class="pub-authors">Sulin Liu, Juno Nam, Andrew Campbell, Hannes Stärk, <b>Yilun Xu</b>, Tommi Jaakkola, Rafael Gómez-Bombarelli</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="International Conference on Learning Representations">ICLR</abbr> 2025</span>
+              <a href="https://arxiv.org/abs/2410.06264" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/liusulin/DDPD" target="_blank" rel="noopener" aria-label="liusulin/DDPD stars on GitHub"><img src="https://img.shields.io/github/stars/liusulin/DDPD?style=social" alt="★ GitHub" loading="lazy"></a>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
 
-    <div class="pub">
-      <div class="pub-year">2025</div>
-      <div class="pub-body">
-        <p class="pub-title">COSMOS-Distilled</p>
-        <p class="pub-venue">Distilled version of the COSMOS video foundation models. Featured in Jensen Huang's CES / GTC 2025 keynote — NVIDIA.</p>
-        <div class="pub-links">
-          <a href="https://github.com/nvidia-cosmos/cosmos-predict2.5/tree/main" target="_blank" rel="noopener" class="gh-star" aria-label="nvidia-cosmos/cosmos-predict2.5 stars on GitHub"><img src="https://img.shields.io/github/stars/nvidia-cosmos/cosmos-predict2.5?style=social" alt="nvidia-cosmos/cosmos-predict2.5 GitHub stars"></a>
+      <div class="pub-group" id="year-2024">
+        <h3 class="pub-year">2024</h3>
+        <div>
+          <article class="pub" id="hamiltonian">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2410.20470" target="_blank" rel="noopener">Hamiltonian Score Matching and Generative Flows</a></h4>
+            <p class="pub-authors">Peter Holderrieth, <b>Yilun Xu</b>, Tommi Jaakkola</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="Neural Information Processing Systems">NeurIPS</abbr> 2024</span>
+              <a href="https://arxiv.org/abs/2410.20470" target="_blank" rel="noopener">Paper</a>
+            </div>
+          </article>
+          <article class="pub" id="thesis">
+            <h4 class="pub-title"><a href="https://www.dropbox.com/scl/fi/56ve1kfxs69w1ns9ewszt/phd_thesis_yilun_xu.pdf?rlkey=rjk2vq33qxkj9rlv2v0wsdog3&amp;e=1&amp;dl=0" target="_blank" rel="noopener">On Physics-Inspired Generative Models</a></h4>
+            <p class="pub-authors"><b>Yilun Xu</b></p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="Massachusetts Institute of Technology">MIT</abbr> PhD thesis 🎓</span>
+              <a href="https://www.dropbox.com/scl/fi/56ve1kfxs69w1ns9ewszt/phd_thesis_yilun_xu.pdf?rlkey=rjk2vq33qxkj9rlv2v0wsdog3&amp;e=1&amp;dl=0" target="_blank" rel="noopener">Thesis</a>
+              <a href="https://www.dropbox.com/scl/fi/qed49r04bejmhlws22j1j/phd_defense.pptx?rlkey=8kw9owov91qi49zjrr2ulimok&amp;st=lfeaq85o&amp;dl=0" target="_blank" rel="noopener">Slides</a>
+            </div>
+          </article>
+          <article class="pub" id="disco-diff">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2407.03300" target="_blank" rel="noopener">DisCo-Diff: Enhancing Continuous Diffusion Models with Discrete Latents</a></h4>
+            <p class="pub-authors"><b>Yilun Xu</b>, Gabriele Corso, Tommi Jaakkola, Arash Vahdat, Karsten Kreis</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="International Conference on Machine Learning">ICML</abbr> 2024</span>
+              <a href="https://arxiv.org/abs/2407.03300" target="_blank" rel="noopener">Paper</a>
+              <a href="https://research.nvidia.com/labs/lpr/disco-diff/" target="_blank" rel="noopener">Project page</a>
+            </div>
+          </article>
+          <article class="pub" id="particle-guidance">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2310.13102" target="_blank" rel="noopener">Particle Guidance: non-I.I.D. Diverse Sampling with Diffusion Models</a></h4>
+            <p class="pub-authors">Gabriele Corso, <b>Yilun Xu</b>, Valentin De Bortoli, Regina Barzilay, Tommi Jaakkola</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="International Conference on Learning Representations">ICLR</abbr> 2024</span>
+              <a href="https://arxiv.org/abs/2310.13102" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/gcorso/particle-guidance" target="_blank" rel="noopener" aria-label="gcorso/particle-guidance stars on GitHub"><img src="https://img.shields.io/github/stars/gcorso/particle-guidance?style=social" alt="★ GitHub" loading="lazy"></a>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
 
-    <div class="pub">
-      <div class="pub-year">2025</div>
-      <div class="pub-body">
-        <p class="pub-title">One-step Diffusion Models with f-Divergence Distribution Matching</p>
-        <p class="pub-authors"><b>Yilun Xu</b>, Weili Nie, Arash Vahdat</p>
-        <p class="pub-venue">Preprint, 2025 · code released as part of FastGen</p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2502.15681" target="_blank" rel="noopener">Paper</a>
-          <a href="https://research.nvidia.com/labs/genair/f-distill/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://github.com/NVlabs/FastGen" target="_blank" rel="noopener" class="gh-star" aria-label="NVlabs/FastGen stars on GitHub"><img src="https://img.shields.io/github/stars/NVlabs/FastGen?style=social" alt="NVlabs/FastGen GitHub stars"></a>
+      <div class="pub-group" id="year-2023">
+        <h3 class="pub-year">2023</h3>
+        <div>
+          <article class="pub" id="restart">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2306.14878" target="_blank" rel="noopener">Restart Sampling for Improving Generative Processes</a></h4>
+            <p class="pub-authors"><b>Yilun Xu*</b>, Mingyang Deng*, Xiang Cheng*, Yonglong Tian, Ziming Liu, Tommi Jaakkola</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="Neural Information Processing Systems">NeurIPS</abbr> 2023</span>
+              <a href="https://arxiv.org/abs/2306.14878" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/Newbeeer/diffusion_restart_sampling" target="_blank" rel="noopener" aria-label="Newbeeer/diffusion_restart_sampling stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/diffusion_restart_sampling?style=social" alt="★ GitHub" loading="lazy"></a>
+              <a class="news" href="https://www.marktechpost.com/2023/06/29/mit-researchers-introduce-restart-sampling-for-improving-generative-processes/" target="_blank" rel="noopener">MarkTechPost</a>
+            </div>
+          </article>
+          <article class="pub" id="pfgm-plus">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2302.04265" target="_blank" rel="noopener">PFGM++: Unlocking the Potential of Physics-Inspired Generative Models</a></h4>
+            <p class="pub-authors"><b>Yilun Xu</b>, Ziming Liu, Yonglong Tian, Shangyuan Tong, Max Tegmark, Tommi Jaakkola</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="International Conference on Machine Learning">ICML</abbr> 2023</span>
+              <a href="https://arxiv.org/abs/2302.04265" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/Newbeeer/pfgmpp" target="_blank" rel="noopener" aria-label="Newbeeer/pfgmpp stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/pfgmpp?style=social" alt="★ GitHub" loading="lazy"></a>
+              <a class="news" href="https://news.mit.edu/2023/physics-generative-ai-ai-model-advanced-pattern-generation-0927" target="_blank" rel="noopener">MIT News</a>
+              <a class="news" href="https://www.quantamagazine.org/new-physics-inspired-generative-ai-exceeds-expectations-20230919/" target="_blank" rel="noopener">Quanta</a>
+            </div>
+          </article>
+          <article class="pub" id="genphys">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2304.02637" target="_blank" rel="noopener">GenPhys: From Physical Processes to Generative Models</a></h4>
+            <p class="pub-authors">Ziming Liu, Di Luo, <b>Yilun Xu</b>, Tommi Jaakkola, Max Tegmark</p>
+            <div class="pub-meta">
+              <span class="pub-venue">Preprint 2023</span>
+              <a href="https://arxiv.org/abs/2304.02637" target="_blank" rel="noopener">Paper</a>
+              <a class="news" href="https://news.mit.edu/2023/physics-generative-ai-ai-model-advanced-pattern-generation-0927" target="_blank" rel="noopener">MIT News</a>
+              <a class="news" href="https://www.quantamagazine.org/new-physics-inspired-generative-ai-exceeds-expectations-20230919/" target="_blank" rel="noopener">Quanta</a>
+            </div>
+          </article>
+          <article class="pub" id="stf">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2302.00670" target="_blank" rel="noopener">Stable Target Field for Reduced Variance Score Estimation in Diffusion Models</a></h4>
+            <p class="pub-authors"><b>Yilun Xu*</b>, Shangyuan Tong*, Tommi Jaakkola</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="International Conference on Learning Representations">ICLR</abbr> 2023</span>
+              <a href="https://arxiv.org/abs/2302.00670" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/Newbeeer/stf" target="_blank" rel="noopener" aria-label="Newbeeer/stf stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/stf?style=social" alt="★ GitHub" loading="lazy"></a>
+              <a href="https://www.dropbox.com/s/3iags01pf935voi/stf.key?dl=0" target="_blank" rel="noopener">Slides</a>
+              <a href="https://www.dropbox.com/s/wqccjvoml3qe7wz/stf_poster.pdf?dl=0" target="_blank" rel="noopener">Poster</a>
+              <a class="news" href="https://www.marktechpost.com/2023/02/04/a-new-ai-research-from-mit-reduces-variance-in-denoising-score-matching-improving-image-quality-stability-and-training-speed-in-diffusion-models/" target="_blank" rel="noopener">MarkTechPost</a>
+            </div>
+          </article>
+          <article class="pub" id="diffusion-survey">
+            <h4 class="pub-title"><a href="https://arxiv.org/pdf/2209.02646.pdf" target="_blank" rel="noopener">A Survey on Generative Diffusion Models</a></h4>
+            <p class="pub-authors">Hanqun Cao, Cheng Tan, Zhangyang Gao, <b>Yilun Xu</b>, Guangyong Chen, Pheng-Ann Heng, Stan Z. Li</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="IEEE Transactions on Knowledge and Data Engineering">TKDE</abbr> 2023</span>
+              <a href="https://arxiv.org/pdf/2209.02646.pdf" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/chq1155/A-Survey-on-Generative-Diffusion-Model" target="_blank" rel="noopener" aria-label="chq1155/A-Survey-on-Generative-Diffusion-Model stars on GitHub"><img src="https://img.shields.io/github/stars/chq1155/A-Survey-on-Generative-Diffusion-Model?style=social" alt="★ GitHub" loading="lazy"></a>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
 
-    <div class="pub">
-      <div class="pub-year">2025</div>
-      <div class="pub-body">
-        <p class="pub-title">Truncated Consistency Models</p>
-        <p class="pub-authors">Sangyun Lee, <b>Yilun Xu</b>, Tomas Geffner, Giulia Fanti, Karsten Kreis, Arash Vahdat, Weili Nie</p>
-        <p class="pub-venue">International Conference on Learning Representations (<b>ICLR</b>), 2025</p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2410.14895" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/NVlabs/TCM" target="_blank" rel="noopener" class="gh-star" aria-label="NVlabs/TCM stars on GitHub"><img src="https://img.shields.io/github/stars/NVlabs/TCM?style=social" alt="NVlabs/TCM GitHub stars"></a>
-          <a href="https://truncated-cm.github.io" target="_blank" rel="noopener">Project page</a>
+      <div class="pub-group" id="year-2022">
+        <h3 class="pub-year">2022</h3>
+        <div>
+          <article class="pub" id="pfgm">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2209.11178" target="_blank" rel="noopener">Poisson Flow Generative Models</a></h4>
+            <p class="pub-authors"><b>Yilun Xu*</b>, Ziming Liu*, Max Tegmark, Tommi Jaakkola</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="Neural Information Processing Systems">NeurIPS</abbr> 2022 <span class="award">Spotlight</span></span>
+              <a href="https://arxiv.org/abs/2209.11178" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/Newbeeer/Poisson_flow" target="_blank" rel="noopener" aria-label="Newbeeer/Poisson_flow stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/Poisson_flow?style=social" alt="★ GitHub" loading="lazy"></a>
+              <a href="https://www.dropbox.com/scl/fi/la0jkj31ohynvepd3syyx/pfgm.pptx?dl=0&amp;rlkey=3myamjcqb0aout9mp406j7iol" target="_blank" rel="noopener">Slides</a>
+              <a href="https://www.dropbox.com/s/bsor7rtl965fsns/PFGM_poster.png?dl=0" target="_blank" rel="noopener">Poster</a>
+              <a class="news" href="https://news.mit.edu/2023/physics-generative-ai-ai-model-advanced-pattern-generation-0927" target="_blank" rel="noopener">MIT News</a>
+              <a class="news" href="https://www.assemblyai.com/blog/an-introduction-to-poisson-flow-generative-models/" target="_blank" rel="noopener">AssemblyAI</a>
+            </div>
+          </article>
+          <article class="pub" id="style-control">
+            <h4 class="pub-title"><a href="https://openreview.net/pdf?id=DIjCrlsu6Z" target="_blank" rel="noopener">Controlling Directions Orthogonal to a Classifier</a></h4>
+            <p class="pub-authors"><b>Yilun Xu</b>, Hao He, Tianxiao Shen, Tommi Jaakkola</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="International Conference on Learning Representations">ICLR</abbr> 2022 <span class="award">Spotlight</span></span>
+              <a href="https://openreview.net/pdf?id=DIjCrlsu6Z" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/Newbeeer/orthogonal_classifier" target="_blank" rel="noopener" aria-label="Newbeeer/orthogonal_classifier stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/orthogonal_classifier?style=social" alt="★ GitHub" loading="lazy"></a>
+              <a href="https://www.dropbox.com/scl/fi/moj373pkubkk0wfn631jz/orthogonal_classifier.pptx?dl=0&amp;rlkey=8dhw1ohz3c5ugvbqbsh9fww8m" target="_blank" rel="noopener">Slides</a>
+              <a href="https://www.dropbox.com/s/pyexp6cdvzemy0e/orthogonal_poster.png?dl=0" target="_blank" rel="noopener">Poster</a>
+            </div>
+          </article>
+          <article class="pub" id="robust-transfer">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2110.09940" target="_blank" rel="noopener">Learning Representations that Support Robust Transfer of Predictors</a></h4>
+            <p class="pub-authors"><b>Yilun Xu</b>, Tommi Jaakkola</p>
+            <div class="pub-meta">
+              <span class="pub-venue">Preprint 2022</span>
+              <a href="https://arxiv.org/abs/2110.09940" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/Newbeeer/TRM" target="_blank" rel="noopener" aria-label="Newbeeer/TRM stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/TRM?style=social" alt="★ GitHub" loading="lazy"></a>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
 
-    <div class="pub">
-      <div class="pub-year">2025</div>
-      <div class="pub-body">
-        <p class="pub-title">Heavy-Tailed Diffusion Models</p>
-        <p class="pub-authors">Kushagra Pandey, Jaideep Pathak, <b>Yilun Xu</b>, Stephan Mandt, Michael Pritchard, Arash Vahdat, Morteza Mardani</p>
-        <p class="pub-venue">International Conference on Learning Representations (<b>ICLR</b>), 2025</p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2410.14171" target="_blank" rel="noopener">Paper</a>
+      <div class="pub-group" id="year-2021">
+        <h3 class="pub-year">2021</h3>
+        <div>
+          <article class="pub" id="subnetworks">
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2106.02890" target="_blank" rel="noopener">Can Subnetwork Structure Be the Key to Out-of-Distribution Generalization?</a></h4>
+            <p class="pub-authors">Dinghuai Zhang, Kartik Ahuja, <b>Yilun Xu</b>, Yisen Wang, Aaron Courville</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="International Conference on Machine Learning">ICML</abbr> 2021 <span class="award">Long Talk</span></span>
+              <a href="https://arxiv.org/abs/2106.02890" target="_blank" rel="noopener">Paper</a>
+            </div>
+          </article>
+          <article class="pub" id="anytime-ar">
+            <h4 class="pub-title"><a href="https://openreview.net/forum?id=TSRTzJnuEBS" target="_blank" rel="noopener">Anytime Sampling for Autoregressive Models via Ordered Autoencoding</a></h4>
+            <p class="pub-authors"><b>Yilun Xu</b>, Yang Song, Sahaj Garg, Linyuan Gong, Rui Shu, Aditya Grover, Stefano Ermon</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="International Conference on Learning Representations">ICLR</abbr> 2021</span>
+              <a href="https://openreview.net/forum?id=TSRTzJnuEBS" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/Newbeeer/Anytime-Auto-Regressive-Model" target="_blank" rel="noopener" aria-label="Newbeeer/Anytime-Auto-Regressive-Model stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/Anytime-Auto-Regressive-Model?style=social" alt="★ GitHub" loading="lazy"></a>
+              <a href="https://www.dropbox.com/scl/fi/54d9y4h6pjrxrc5fs2ftf/anytime_paper.pptx?dl=0&amp;rlkey=n1wkz5y47pwdzde2hbdwptatr" target="_blank" rel="noopener">Slides</a>
+              <a href="https://www.dropbox.com/s/igej3jhy56nb3qd/anytime_poster.pdf?dl=0" target="_blank" rel="noopener">Poster</a>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
 
-    <div class="pub">
-      <div class="pub-year">2025</div>
-      <div class="pub-body">
-        <p class="pub-title">Energy-Based Diffusion Language Models for Text Generation</p>
-        <p class="pub-authors">Minkai Xu, Tomas Geffner, Karsten Kreis, Weili Nie, <b>Yilun Xu</b>, Jure Leskovec, Stefano Ermon, Arash Vahdat</p>
-        <p class="pub-venue">International Conference on Learning Representations (<b>ICLR</b>), 2025</p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2410.21357" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/MinkaiXu/Energy-Diffusion-LLM" target="_blank" rel="noopener" class="gh-star" aria-label="MinkaiXu/Energy-Diffusion-LLM stars on GitHub"><img src="https://img.shields.io/github/stars/MinkaiXu/Energy-Diffusion-LLM?style=social" alt="MinkaiXu/Energy-Diffusion-LLM GitHub stars"></a>
+      <div class="pub-group" id="year-2020">
+        <h3 class="pub-year">2020</h3>
+        <div>
+          <article class="pub" id="v-information">
+            <h4 class="pub-title"><a href="https://openreview.net/pdf?id=r1eBeyHFDH" target="_blank" rel="noopener">A Theory of Usable Information under Computational Constraints</a></h4>
+            <p class="pub-authors"><b>Yilun Xu</b>, Shengjia Zhao, Jiaming Song, Russell Stewart, Stefano Ermon</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="International Conference on Learning Representations">ICLR</abbr> 2020 <span class="award">Oral</span></span>
+              <a href="https://openreview.net/pdf?id=r1eBeyHFDH" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/Newbeeer/V-information" target="_blank" rel="noopener" aria-label="Newbeeer/V-information stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/V-information?style=social" alt="★ GitHub" loading="lazy"></a>
+              <a href="https://www.dropbox.com/scl/fi/pzguksircdjmlgnqnrli1/v_information.pptx?dl=0&amp;rlkey=utta8l9f7p37abfuqdjmwyf9o" target="_blank" rel="noopener">Slides</a>
+              <a href="https://papertalk.org/papertalks/4027" target="_blank" rel="noopener">Video</a>
+            </div>
+          </article>
+          <article class="pub" id="tcgm">
+            <h4 class="pub-title"><a href="https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480171.pdf" target="_blank" rel="noopener">TCGM: An Information-Theoretic Framework for Semi-Supervised Multi-Modality Learning</a></h4>
+            <p class="pub-authors">Xinwei Sun*, <b>Yilun Xu*</b>, Peng Cao, Yuqing Kong, Lingjing Hu, Shanghang Zhang, Yizhou Wang</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="European Conference on Computer Vision">ECCV</abbr> 2020 <span class="award">Oral</span></span>
+              <a href="https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480171.pdf" target="_blank" rel="noopener">Paper</a>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
 
-    <div class="pub">
-      <div class="pub-year">2025</div>
-      <div class="pub-body">
-        <p class="pub-title">Think While You Generate: Discrete Diffusion with Planned Denoising</p>
-        <p class="pub-authors">Sulin Liu, Juno Nam, Andrew Campbell, Hannes Stärk, <b>Yilun Xu</b>, Tommi Jaakkola, Rafael Gómez-Bombarelli</p>
-        <p class="pub-venue">International Conference on Learning Representations (<b>ICLR</b>), 2025</p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2410.06264" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/liusulin/DDPD" target="_blank" rel="noopener" class="gh-star" aria-label="liusulin/DDPD stars on GitHub"><img src="https://img.shields.io/github/stars/liusulin/DDPD?style=social" alt="liusulin/DDPD GitHub stars"></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2024</div>
-      <div class="pub-body">
-        <p class="pub-title">Hamiltonian Score Matching and Generative Flows</p>
-        <p class="pub-authors">Peter Holderrieth, <b>Yilun Xu</b>, Tommi Jaakkola</p>
-        <p class="pub-venue">Neural Information Processing Systems (<b>NeurIPS</b>), 2024</p>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2024</div>
-      <div class="pub-body">
-        <p class="pub-title">On Physics-Inspired Generative Models</p>
-        <p class="pub-authors"><b>Yilun Xu</b></p>
-        <p class="pub-venue">PhD Thesis 🎓, Massachusetts Institute of Technology</p>
-        <div class="pub-links">
-          <a href="https://www.dropbox.com/scl/fi/56ve1kfxs69w1ns9ewszt/phd_thesis_yilun_xu.pdf?rlkey=rjk2vq33qxkj9rlv2v0wsdog3&e=1&dl=0" target="_blank" rel="noopener">Thesis</a>
-          <a href="https://www.dropbox.com/scl/fi/qed49r04bejmhlws22j1j/phd_defense.pptx?rlkey=8kw9owov91qi49zjrr2ulimok&st=lfeaq85o&dl=0" target="_blank" rel="noopener">Slides</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2024</div>
-      <div class="pub-body">
-        <p class="pub-title">DisCo-Diff: Enhancing Continuous Diffusion Models with Discrete Latents</p>
-        <p class="pub-authors"><b>Yilun Xu</b>, Gabriele Corso, Tommi Jaakkola, Arash Vahdat, Karsten Kreis</p>
-        <p class="pub-venue">International Conference on Machine Learning (<b>ICML</b>), 2024</p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2407.03300" target="_blank" rel="noopener">Paper</a>
-          <a href="https://research.nvidia.com/labs/lpr/disco-diff/" target="_blank" rel="noopener">Project page</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2024</div>
-      <div class="pub-body">
-        <p class="pub-title">Particle Guidance: non-I.I.D. Diverse Sampling with Diffusion Models</p>
-        <p class="pub-authors">Gabriele Corso, <b>Yilun Xu</b>, Valentin De Bortoli, Regina Barzilay, Tommi Jaakkola</p>
-        <p class="pub-venue">International Conference on Learning Representations (<b>ICLR</b>), 2024; Deep Inverse &amp; Diffusion Workshops, <b>NeurIPS</b> 2023 <span class="award">(Oral)</span></p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2310.13102" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/gcorso/particle-guidance" target="_blank" rel="noopener" class="gh-star" aria-label="gcorso/particle-guidance stars on GitHub"><img src="https://img.shields.io/github/stars/gcorso/particle-guidance?style=social" alt="gcorso/particle-guidance GitHub stars"></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2023</div>
-      <div class="pub-body">
-        <p class="pub-title">Restart Sampling for Improving Generative Processes</p>
-        <p class="pub-authors"><b>Yilun Xu*</b>, Mingyang Deng*, Xiang Cheng*, Yonglong Tian, Ziming Liu, Tommi Jaakkola</p>
-        <p class="pub-venue">Neural Information Processing Systems (<b>NeurIPS</b>), 2023</p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2306.14878" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/Newbeeer/diffusion_restart_sampling" target="_blank" rel="noopener" class="gh-star" aria-label="Newbeeer/diffusion_restart_sampling stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/diffusion_restart_sampling?style=social" alt="Newbeeer/diffusion_restart_sampling GitHub stars"></a>
-          <a class="news" href="https://www.marktechpost.com/2023/06/29/mit-researchers-introduce-restart-sampling-for-improving-generative-processes/" target="_blank" rel="noopener">MarkTechPost</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2023</div>
-      <div class="pub-body">
-        <p class="pub-title">PFGM++: Unlocking the Potential of Physics-Inspired Generative Models</p>
-        <p class="pub-authors"><b>Yilun Xu</b>, Ziming Liu, Yonglong Tian, Shangyuan Tong, Max Tegmark, Tommi Jaakkola</p>
-        <p class="pub-venue">International Conference on Machine Learning (<b>ICML</b>), 2023</p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2302.04265" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/Newbeeer/pfgmpp" target="_blank" rel="noopener" class="gh-star" aria-label="Newbeeer/pfgmpp stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/pfgmpp?style=social" alt="Newbeeer/pfgmpp GitHub stars"></a>
-          <a class="news" href="https://news.mit.edu/2023/physics-generative-ai-ai-model-advanced-pattern-generation-0927" target="_blank" rel="noopener">MIT News</a>
-          <a class="news" href="https://www.quantamagazine.org/new-physics-inspired-generative-ai-exceeds-expectations-20230919/" target="_blank" rel="noopener">Quanta</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2023</div>
-      <div class="pub-body">
-        <p class="pub-title">GenPhys: From Physical Processes to Generative Models</p>
-        <p class="pub-authors">Ziming Liu, Di Luo, <b>Yilun Xu</b>, Tommi Jaakkola, Max Tegmark</p>
-        <p class="pub-venue">Preprint, 2023</p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2304.02637" target="_blank" rel="noopener">Paper</a>
-          <a class="news" href="https://news.mit.edu/2023/physics-generative-ai-ai-model-advanced-pattern-generation-0927" target="_blank" rel="noopener">MIT News</a>
-          <a class="news" href="https://www.quantamagazine.org/new-physics-inspired-generative-ai-exceeds-expectations-20230919/" target="_blank" rel="noopener">Quanta</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2023</div>
-      <div class="pub-body">
-        <p class="pub-title">Stable Target Field for Reduced Variance Score Estimation in Diffusion Models</p>
-        <p class="pub-authors"><b>Yilun Xu*</b>, Shangyuan Tong*, Tommi Jaakkola</p>
-        <p class="pub-venue">International Conference on Learning Representations (<b>ICLR</b>), 2023</p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2302.00670" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/Newbeeer/stf" target="_blank" rel="noopener" class="gh-star" aria-label="Newbeeer/stf stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/stf?style=social" alt="Newbeeer/stf GitHub stars"></a>
-          <a href="https://www.dropbox.com/s/3iags01pf935voi/stf.key?dl=0" target="_blank" rel="noopener">Slides</a>
-          <a href="https://www.dropbox.com/s/wqccjvoml3qe7wz/stf_poster.pdf?dl=0" target="_blank" rel="noopener">Poster</a>
-          <a class="news" href="https://www.marktechpost.com/2023/02/04/a-new-ai-research-from-mit-reduces-variance-in-denoising-score-matching-improving-image-quality-stability-and-training-speed-in-diffusion-models/" target="_blank" rel="noopener">MarkTechPost</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2022</div>
-      <div class="pub-body">
-        <p class="pub-title">Poisson Flow Generative Models</p>
-        <p class="pub-authors"><b>Yilun Xu*</b>, Ziming Liu*, Max Tegmark, Tommi Jaakkola</p>
-        <p class="pub-venue">Neural Information Processing Systems (<b>NeurIPS</b>), 2022 <span class="award">(Spotlight)</span></p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2209.11178" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/Newbeeer/Poisson_flow" target="_blank" rel="noopener" class="gh-star" aria-label="Newbeeer/Poisson_flow stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/Poisson_flow?style=social" alt="Newbeeer/Poisson_flow GitHub stars"></a>
-          <a href="https://www.dropbox.com/scl/fi/la0jkj31ohynvepd3syyx/pfgm.pptx?dl=0&rlkey=3myamjcqb0aout9mp406j7iol" target="_blank" rel="noopener">Slides</a>
-          <a href="https://www.dropbox.com/s/bsor7rtl965fsns/PFGM_poster.png?dl=0" target="_blank" rel="noopener">Poster</a>
-          <a class="news" href="https://news.mit.edu/2023/physics-generative-ai-ai-model-advanced-pattern-generation-0927" target="_blank" rel="noopener">MIT News</a>
-          <a class="news" href="https://www.assemblyai.com/blog/an-introduction-to-poisson-flow-generative-models/" target="_blank" rel="noopener">AssemblyAI</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2022</div>
-      <div class="pub-body">
-        <p class="pub-title">Controlling Directions Orthogonal to a Classifier</p>
-        <p class="pub-authors"><b>Yilun Xu</b>, Hao He, Tianxiao Shen, Tommi Jaakkola</p>
-        <p class="pub-venue">International Conference on Learning Representations (<b>ICLR</b>), 2022 <span class="award">(Spotlight)</span></p>
-        <div class="pub-links">
-          <a href="https://openreview.net/pdf?id=DIjCrlsu6Z" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/Newbeeer/orthogonal_classifier" target="_blank" rel="noopener" class="gh-star" aria-label="Newbeeer/orthogonal_classifier stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/orthogonal_classifier?style=social" alt="Newbeeer/orthogonal_classifier GitHub stars"></a>
-          <a href="https://www.dropbox.com/scl/fi/moj373pkubkk0wfn631jz/orthogonal_classifier.pptx?dl=0&rlkey=8dhw1ohz3c5ugvbqbsh9fww8m" target="_blank" rel="noopener">Slides</a>
-          <a href="https://www.dropbox.com/s/pyexp6cdvzemy0e/orthogonal_poster.png?dl=0" target="_blank" rel="noopener">Poster</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2023</div>
-      <div class="pub-body">
-        <p class="pub-title">A Survey on Generative Diffusion Models</p>
-        <p class="pub-authors">Hanqun Cao, Cheng Tan, Zhangyang Gao, <b>Yilun Xu</b>, Guangyong Chen, Pheng-Ann Heng, Stan Z. Li</p>
-        <p class="pub-venue">IEEE Transactions on Knowledge and Data Engineering (<b>TKDE</b>), 2023</p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/pdf/2209.02646.pdf" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/chq1155/A-Survey-on-Generative-Diffusion-Model" target="_blank" rel="noopener" class="gh-star" aria-label="chq1155/A-Survey-on-Generative-Diffusion-Model stars on GitHub"><img src="https://img.shields.io/github/stars/chq1155/A-Survey-on-Generative-Diffusion-Model?style=social" alt="chq1155/A-Survey-on-Generative-Diffusion-Model GitHub stars"></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2022</div>
-      <div class="pub-body">
-        <p class="pub-title">Learning Representations that Support Robust Transfer of Predictors</p>
-        <p class="pub-authors"><b>Yilun Xu</b>, Tommi Jaakkola</p>
-        <p class="pub-venue">Preprint, 2022</p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2110.09940" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/Newbeeer/TRM" target="_blank" rel="noopener" class="gh-star" aria-label="Newbeeer/TRM stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/TRM?style=social" alt="Newbeeer/TRM GitHub stars"></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2021</div>
-      <div class="pub-body">
-        <p class="pub-title">Can Subnetwork Structure Be the Key to Out-of-Distribution Generalization?</p>
-        <p class="pub-authors">Dinghuai Zhang, Kartik Ahuja, <b>Yilun Xu</b>, Yisen Wang, Aaron Courville</p>
-        <p class="pub-venue">International Conference on Machine Learning (<b>ICML</b>), 2021 <span class="award">(Long Talk)</span></p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2106.02890" target="_blank" rel="noopener">Paper</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2021</div>
-      <div class="pub-body">
-        <p class="pub-title">Anytime Sampling for Autoregressive Models via Ordered Autoencoding</p>
-        <p class="pub-authors"><b>Yilun Xu</b>, Yang Song, Sahaj Garg, Linyuan Gong, Rui Shu, Aditya Grover, Stefano Ermon</p>
-        <p class="pub-venue">International Conference on Learning Representations (<b>ICLR</b>), 2021</p>
-        <div class="pub-links">
-          <a href="https://openreview.net/forum?id=TSRTzJnuEBS" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/Newbeeer/Anytime-Auto-Regressive-Model" target="_blank" rel="noopener" class="gh-star" aria-label="Newbeeer/Anytime-Auto-Regressive-Model stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/Anytime-Auto-Regressive-Model?style=social" alt="Newbeeer/Anytime-Auto-Regressive-Model GitHub stars"></a>
-          <a href="https://www.dropbox.com/scl/fi/54d9y4h6pjrxrc5fs2ftf/anytime_paper.pptx?dl=0&rlkey=n1wkz5y47pwdzde2hbdwptatr" target="_blank" rel="noopener">Slides</a>
-          <a href="https://www.dropbox.com/s/igej3jhy56nb3qd/anytime_poster.pdf?dl=0" target="_blank" rel="noopener">Poster</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2020</div>
-      <div class="pub-body">
-        <p class="pub-title">A Theory of Usable Information under Computational Constraints</p>
-        <p class="pub-authors"><b>Yilun Xu</b>, Shengjia Zhao, Jiaming Song, Russell Stewart, Stefano Ermon</p>
-        <p class="pub-venue">International Conference on Learning Representations (<b>ICLR</b>), 2020 <span class="award">(Oral)</span></p>
-        <div class="pub-links">
-          <a href="https://openreview.net/pdf?id=r1eBeyHFDH" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/Newbeeer/V-information" target="_blank" rel="noopener" class="gh-star" aria-label="Newbeeer/V-information stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/V-information?style=social" alt="Newbeeer/V-information GitHub stars"></a>
-          <a href="https://www.dropbox.com/scl/fi/pzguksircdjmlgnqnrli1/v_information.pptx?dl=0&rlkey=utta8l9f7p37abfuqdjmwyf9o" target="_blank" rel="noopener">Slides</a>
-          <a href="https://papertalk.org/papertalks/4027" target="_blank" rel="noopener">Video</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2020</div>
-      <div class="pub-body">
-        <p class="pub-title">TCGM: An Information-Theoretic Framework for Semi-Supervised Multi-Modality Learning</p>
-        <p class="pub-authors">Xinwei Sun*, <b>Yilun Xu*</b>, Peng Cao, Yuqing Kong, Lingjing Hu, Shanghang Zhang, Yizhou Wang</p>
-        <p class="pub-venue">European Conference on Computer Vision (<b>ECCV</b>), 2020 <span class="award">(Oral)</span></p>
-        <div class="pub-links">
-          <a href="https://openreview.net/pdf?id=BJg9DoR9t7" target="_blank" rel="noopener">Paper</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2019</div>
-      <div class="pub-body">
-        <p class="pub-title">L<sub>DMI</sub>: A Novel Information-theoretic Loss Function for Training Deep Nets Robust to Label Noise</p>
-        <p class="pub-authors"><b>Yilun Xu*</b>, Peng Cao*, Yuqing Kong, Yizhou Wang</p>
-        <p class="pub-venue">Neural Information Processing Systems (<b>NeurIPS</b>), 2019</p>
-        <div class="pub-links">
-          <a href="https://neurips.cc/Conferences/2019/Schedule?showEvent=13738" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/Newbeeer/L_DMI" target="_blank" rel="noopener" class="gh-star" aria-label="Newbeeer/L_DMI stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/L_DMI?style=social" alt="Newbeeer/L_DMI GitHub stars"></a>
-          <a href="https://www.dropbox.com/s/3lvwp7kgv6nrkm9/DMI_Slides.pdf?dl=0" target="_blank" rel="noopener">Slides</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2019</div>
-      <div class="pub-body">
-        <p class="pub-title">Max-MIG: An Information-Theoretic Approach for Joint Learning from Crowds</p>
-        <p class="pub-authors">Peng Cao*, <b>Yilun Xu*</b>, Yuqing Kong, Yizhou Wang</p>
-        <p class="pub-venue">International Conference on Learning Representations (<b>ICLR</b>), 2019</p>
-        <div class="pub-links">
-          <a href="https://openreview.net/pdf?id=BJg9DoR9t7" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/Newbeeer/Max-MIG" target="_blank" rel="noopener" class="gh-star" aria-label="Newbeeer/Max-MIG stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/Max-MIG?style=social" alt="Newbeeer/Max-MIG GitHub stars"></a>
-          <a href="https://www.dropbox.com/scl/fi/urg6ko7dfulbmz9rc5n9c/max_mig.pptx?dl=0&rlkey=55ktvcvnvvvgw3pv7oezr7r57" target="_blank" rel="noopener">Slides</a>
+      <div class="pub-group" id="year-2019">
+        <h3 class="pub-year">2019</h3>
+        <div>
+          <article class="pub" id="dmi">
+            <h4 class="pub-title"><a href="https://neurips.cc/Conferences/2019/Schedule?showEvent=13738" target="_blank" rel="noopener">L<sub>DMI</sub>: A Novel Information-theoretic Loss Function for Training Deep Nets Robust to Label Noise</a></h4>
+            <p class="pub-authors"><b>Yilun Xu*</b>, Peng Cao*, Yuqing Kong, Yizhou Wang</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="Neural Information Processing Systems">NeurIPS</abbr> 2019</span>
+              <a href="https://neurips.cc/Conferences/2019/Schedule?showEvent=13738" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/Newbeeer/L_DMI" target="_blank" rel="noopener" aria-label="Newbeeer/L_DMI stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/L_DMI?style=social" alt="★ GitHub" loading="lazy"></a>
+              <a href="https://www.dropbox.com/s/3lvwp7kgv6nrkm9/DMI_Slides.pdf?dl=0" target="_blank" rel="noopener">Slides</a>
+            </div>
+          </article>
+          <article class="pub" id="max-mig">
+            <h4 class="pub-title"><a href="https://openreview.net/pdf?id=BJg9DoR9t7" target="_blank" rel="noopener">Max-MIG: An Information-Theoretic Approach for Joint Learning from Crowds</a></h4>
+            <p class="pub-authors">Peng Cao*, <b>Yilun Xu*</b>, Yuqing Kong, Yizhou Wang</p>
+            <div class="pub-meta">
+              <span class="pub-venue"><abbr title="International Conference on Learning Representations">ICLR</abbr> 2019</span>
+              <a href="https://openreview.net/pdf?id=BJg9DoR9t7" target="_blank" rel="noopener">Paper</a>
+              <a class="gh-star" href="https://github.com/Newbeeer/Max-MIG" target="_blank" rel="noopener" aria-label="Newbeeer/Max-MIG stars on GitHub"><img src="https://img.shields.io/github/stars/Newbeeer/Max-MIG?style=social" alt="★ GitHub" loading="lazy"></a>
+              <a href="https://www.dropbox.com/scl/fi/urg6ko7dfulbmz9rc5n9c/max_mig.pptx?dl=0&amp;rlkey=55ktvcvnvvvgw3pv7oezr7r57" target="_blank" rel="noopener">Slides</a>
+            </div>
+          </article>
         </div>
       </div>
     </div>
@@ -897,6 +862,13 @@
       try { localStorage.setItem('theme', next); } catch(e){}
     });
   })();
+
+  // Keep the repository links usable if the live star badges are unavailable.
+  document.querySelectorAll('.gh-star img').forEach(function(badge){
+    function showLink(){ badge.replaceWith(badge.alt); }
+    if (badge.complete && !badge.naturalWidth) showLink();
+    else badge.addEventListener('error', showLink, {once:true});
+  });
 
   document.querySelectorAll('.model-sound').forEach(function(button){
     var video = document.getElementById(button.getAttribute('aria-controls'));
